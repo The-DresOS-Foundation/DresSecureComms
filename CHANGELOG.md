@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.9.3
+
+### Fixed
+- Receiving a picture message could still crash the app on some phones running Android 16 or newer. Version 1.9.2 added our own handler for an incoming message, but the old handler from the bundled messaging library was still registered next to it and still ran, so on those phones it crashed before ours could do its work. This release removes that old handler completely, so only ours runs and picture messages come in cleanly. Thank you again to everyone who reported it.
+
 ## 1.9.2
 
 ### Added

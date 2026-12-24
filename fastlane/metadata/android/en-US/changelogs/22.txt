@@ -1,0 +1,1 @@
+Fixes a crash when receiving picture messages on Android 16 and newer. The old message handler from the bundled library was still running alongside ours and crashing before ours could take over. It is now removed, so only our handler runs and picture messages arrive cleanly.

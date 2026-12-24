@@ -144,6 +144,12 @@
             </intent-filter>
         </receiver>
 
+        <!-- Remove the send library's own PushReceiver so only ours handles the WAP push; the
+             library copy calls a framework SqliteWrapper.query overload that no longer exists -->
+        <receiver
+            android:name="com.android.mms.transaction.PushReceiver"
+            tools:node="remove" />
+
         <!-- Incoming MMS, delivered once downloaded and stored -->
         <receiver
             android:name=".MmsReceiver"
